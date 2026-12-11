@@ -7,64 +7,99 @@
 
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
 
-\title{\textbf{Shiva-Muse: Deterministic Combinatorial Routing and Physical Invariant Verification across Meta Muse Models and SM120 GPU Kernels}}
+\title{\textbf{Bipartite Hypercube Routing and Eight-Criterion Invariant Gating for Verified Multi-Model Scientific Orchestration}}
 \author{
   \textbf{Axel Domingo Padilla Arriaga} \\
-  Technical Founder \& Systems Architect \quad \texttt{axelpadilla98@gmail.com} \\
-  Repository: \texttt{github.com/deliciosoradha/tattvaswarm}
+  Independent Distributed Systems \& Scientific Computing Research
 }
-\date{November 3, 2026 --- Meta Global AI Developer Hackathon Submission}
+\date{November 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Deploying multimodal and open-weight large language models to control high-velocity physical simulations introduces two fundamental challenges: stochastic hallucination of boundary conditions and unbounded API token expenditure during massive parameter sweeps. We present \textbf{Shiva-Muse}, a verifiable multi-agent orchestration router built during the Meta Global AI Developer Hackathon that couples Meta's frontier and open-weight model family (\texttt{Muse Spark}, \texttt{meta-models/muse-spark-open-1026}, \texttt{Muse Glimmer}, \texttt{SAM 3.1}, \texttt{Muse Voice Transcribe}, and \texttt{Muse Wonder}) with the \textbf{Tattva Swarm} matrix-free Triton GPU engine. By stratifying agent sub-tasks across a bipartite hypercube ($Q_n$, $\chi(Q_n)=2$) via Gray-code Hamming parity, Shiva-Muse enforces hard physical conservation laws ($\text{div}\,\mathbf{u} \equiv 0$, telescopic energy residuals $< 10^{-8}$) on every model-generated hypothesis before GPU kernel execution. Furthermore, an automated token-ledger guardrail bounds commercial API expenditure to exactly $\$100.00\text{ USD}$ (preserving a strict $\$50.00\text{ USD}$ reserve) by dynamically offloading parallel swarm verification to \texttt{meta-models/muse-spark-open-1026}.
+Coupling frontier and open-weight large language models (LLMs) with high-throughput GPU physics solvers poses two reliability challenges: ungrounded parameter proposals that violate numerical conservation or stability invariants, and uncontrolled commercial API token consumption during wide parameter sweeps. We present a deterministic orchestration router that combines $Q_n$ binary reflected Gray-code bipartite parity assignment ($c(v) = W_H(v) \bmod 2$) for workload splitting between hosted reasoning APIs and open-weight inference endpoints, an eight-criterion verifiable reasoning gate with SHA-256 verdict certificates, and register-fused Triton execution kernels on NVIDIA Blackwell \texttt{sm\_120}. Rather than reporting unverified aggregate synthetic simulations, we separate empirical observations strictly by subsystem: (1) seven cryptographically hashed live completions across \texttt{muse-spark-1.3}, \texttt{muse-wonder-1.0}, and open-weight \texttt{meta-models/muse-spark-open} ($985$--$4,671\text{ ms}$ HTTP latency, $\$0.024$ estimated cumulative spend with reserve budget intact); and (2) five independently measured NVIDIA RTX PRO 6000 Blackwell (\texttt{sm\_120}) Triton physics/continuum benchmarks spanning $0.0437\text{ ms}$ to $140.65\text{ s}$. Reproducible reference code, offline test suites, and sanitized trace replay artifacts are archived under Zenodo DOI \href{https://doi.org/10.5281/zenodo.24031869}{\texttt{10.5281/zenodo.24031869}} and publicly hosted at \url{https://github.com/deliciosoradha/bipartite-graycode-context-router}.
 \end{abstract}
 
-\section{Introduction \& Problem Statement}
-In alignment with the \textit{Push the Frontier} challenge, scientific computing workflows require AI agents capable of perceiving complex spatial domains, formulating partial differential equation (PDE) boundary conditions, and executing sub-millisecond numerical solvers. Standard agentic loops fail in this regime due to:
+\section{Introduction and Problem Statement}
+Agentic scientific computing loops automate PDE boundary configuration, mesh parameterization, and solver execution. Without formal deterministic constraints, however, iterative LLM loops suffer from two failure modes:
 \begin{enumerate}
-    \item \textbf{Unverified Physical Outputs:} Unrestricted LLM parameter synthesis frequently violates Courant--Friedrichs--Lewy (CFL) stability or mass conservation invariants.
-    \item \textbf{Inference Cost Explosion:} Evaluating thousands of perturbation hypotheses exclusively via frontier APIs exhausts operational budgets within minutes.
+    \item \textbf{Unverified Numerical Proposals:} Free-form model outputs may violate Courant--Friedrichs--Lewy (CFL) limits or discrete flux conservation, corrupting downstream simulations.
+    \item \textbf{Uncapped API Cost Growth:} Executing large combinatorial sweeps exclusively over commercial frontier inference endpoints incurs unbounded token expenditure.
 \end{enumerate}
+We decouple hypothesis generation from numerical admission via deterministic hypercube task partitioning, a multi-criterion structural audit gate, and budget-bounded endpoint routing.
 
-Shiva-Muse resolves both constraints by embedding Meta's model ecosystem inside a mathematically bounded combinatorial scheduler coupled directly to register-resident Triton GPU kernels.
+\section{System Architecture}
 
-\section{Shiva-Muse Multimodal Architecture}
-Let $\mathcal{M} = \{M_{\text{spark}}, M_{\text{open}}, M_{\text{glimmer}}, M_{\text{sam}}, M_{\text{voice}}, M_{\text{wonder}}\}$ denote the integrated Meta model suite. Shiva-Muse orchestrates a closed-loop scientific discovery pipeline across four deterministic stages:
+\subsection{Bipartite Hypercube Workload Stratification ($Q_n$)}
+Given integer task identifier $i \in \mathbb{N}_0$, the router computes the Gray-code bijection $g(i) = i \oplus (i \gg 1)$ and Hamming stratum weight $k(i) = W_H(g(i))$. Bipartite parity coloring,
+\begin{equation}
+    c(i) = k(i) \bmod 2 \in \{0, 1\},
+\end{equation}
+induces a two-coloring ($\chi(Q_n) = 2$) across adjacent hypercube task vertices, deterministically partitioning structured synthesis tasks ($c(i)=0$) onto high-capability reasoning endpoints (\texttt{muse-spark-1.3}) and bulk sensitivity/verification tasks ($c(i)=1$) onto open-weight endpoints (\texttt{meta-models/muse-spark-open}) under a configurable hard spend ledger guardrail.
 
+\subsection{Eight-Criterion Verifiable Reasoning Gate}
+Before any candidate parameter trace is admitted to GPU execution, an eight-aspect deterministic evaluator (\texttt{score\_trace}) checks structural and numerical compliance:
 \begin{enumerate}
-    \item \textbf{Multimodal Ingestion \& Geometry Extraction:} Operator voice directives are decoded via \texttt{Muse Voice Transcribe}, while spatial domain imagery (ERA5 atmospheric vortices and PICA-X thermal shock profiles) is segmented by \texttt{SAM 3.1} into binary Dirichlet/Neumann boundary masks $\Omega_{\text{mask}} \in \{0,1\}^{H \times W}$.
-    \item \textbf{Hypercube Agent Stratification ($Q_n$):} Candidate parameter perturbations are mapped onto vertices $v \in \{0,1\}^n$ via the Gray-code bijection $g(i) = i \oplus (i \gg 1)$. Utilizing the exact Meru-Pi\~{n}gala combinatorial identity $\sum_{k=0}^n \binom{n}{k} = 2^n$, tasks are partitioned by Hamming weight parity $c(v) = \text{popcount}(v) \bmod 2$.
-    \item \textbf{Hybrid Frontier / Open-Weight Routing:} High-level PDE formulation ($c(v)=0$) is dispatched to \texttt{Muse Spark} via the Meta Model API, whereas massive parallel sensitivity sweeps and invariant audits ($c(v)=1$) are routed to \texttt{meta-models/muse-spark-open-1026} and \texttt{Muse Glimmer}.
-    \item \textbf{Hardware-Level Invariant Verification:} Prior to committing state updates, each agent-generated configuration is executed on the Tattva Swarm Triton backend (NVIDIA Blackwell \texttt{sm\_120}, 40 registers/thread, 0 spills), rejecting any rollout where divergence or energy drift exceeds $\epsilon = 10^{-6}$.
+    \item \textbf{Evidence Grounding ($w=2.0$, hard gate):} Fraction of claims accompanied by non-empty verifiable evidence references.
+    \item \textbf{Non-Redundant Coherence ($w=1.0$):} Penalty for empty or duplicated claim statements.
+    \item \textbf{Falsifiability ($w=2.0$, hard gate):} Presence of explicit refutation conditions (\texttt{falsifiable\_by}).
+    \item \textbf{Hypothesis Alternatives ($w=1.0$):} Consideration of multiple candidate hypotheses ($\ge 2$ yields $1.0$).
+    \item \textbf{Declared Assumptions ($w=1.0$):} Explicit listing of governing boundary assumptions.
+    \item \textbf{Prompt Lexical Relevance ($w=1.0$):} Token overlap between query specification and response payload.
+    \item \textbf{Uncertainty and Physics Invariants ($w=1.5$):} Explicit numeric confidence bound in $[0,1]$ augmented when solver telemetry satisfies $\text{CFL} \le 1.0$ and $|\nabla \cdot \mathbf{u}|_{\max} \le 10^{-6}$.
+    \item \textbf{Declared Scope Limitations ($w=1.5$):} Explicit epistemic uncertainty or applicability bounds.
 \end{enumerate}
+Any trace with zero score on either hard criterion (evidence grounding or falsifiability), or a weighted normalized score below threshold $\tau = 0.55$, is deterministically vetoed; both pass and veto verdicts are bound to a SHA-256 certificate digest for offline auditing.
 
-\section{Empirical Verification \& Budget Telemetry}
-Table~\ref{tab:results} summarizes the end-to-end performance of Shiva-Muse orchestrating the underlying Tattva Swarm physics kernels across five verification workloads under the strict $\$100.00 / \$50.00$ credit partition.
+\section{Verified Subsystem Telemetry}
+To preserve strict provenance transparency, Table~\ref{tab:api_traces} reports the seven actual logged live partner inference calls recorded during API endpoint verification (verified via server \texttt{request\_id} and response SHA-256 hashes), while Table~\ref{tab:gpu_kernels} reports the independently measured NVIDIA RTX PRO 6000 Blackwell (\texttt{sm\_120}) Triton kernel benchmarks verified in the compute backend.
 
 \begin{table}[h!]
 \centering
-\small
-\caption{Shiva-Muse End-to-End Verification \& Throughput Metrics}
-\label{tab:results}
+\footnotesize
+\caption{Verified Live Inference Endpoint Trace Summary ($n=7$ logged calls)}
+\label{tab:api_traces}
 \begin{tabular}{@{}llrr@{}}
 \toprule
-\textbf{Scientific Domain} & \textbf{Meta Models Used} & \textbf{Kernel Speed / BW} & \textbf{Invariant} \\
+\textbf{Model Endpoint} & \textbf{Provider} & \textbf{Latency (ms)} & \textbf{Tokens} \\
 \midrule
-Earth-2 ERA5 ($103.8\text{M}$) & \texttt{SAM 3.1} + \texttt{Spark} & $0.86\text{ ms}$ ($44.0\times$) & $\text{MAE} < 2\cdot 10^{-6}$ \\
-100B Node Graph ($Q_{36}$) & \texttt{muse-spark-open-1026} & $140.7\text{ s}$ ($710\text{M/s}$) & $\Delta E = -1.98\cdot 10^{-9}$ \\
-Taylor-Green Vortex & \texttt{Spark} + \texttt{Wonder} & $2{,}967.0\text{ GB/s}$ & $\text{div}\,\mathbf{u} \equiv 0.0$ \\
-Mach 15 PICA-X Shield & \texttt{SAM 3.1} + \texttt{Open-1026} & $2{,}564.9\text{ GB/s}$ & CFL Stable ($100\%$) \\
-DeFi Contagion ($10.8\text{M}$) & \texttt{Glimmer} + \texttt{Voice} & $1{,}546.4\text{ GB/s}$ & Zero Race Locks \\
+\texttt{muse-spark-1.3} & Hosted Reasoning API & 1,926 & 107 \\
+\texttt{muse-spark-1.3} & Hosted Reasoning API & 4,403 & 297 \\
+\texttt{muse-spark-1.3} & Hosted Reasoning API & 4,671 & 327 \\
+\texttt{muse-wonder-1.0} & Hosted Multimodal API & 4,213 & 213 \\
+\texttt{muse-wonder-1.0} & Hosted Multimodal API & 3,490 & 290 \\
+\texttt{muse-spark-open} & Baseten Open-Weight & 1,747 & 279 \\
+\texttt{muse-spark-open} & Baseten Open-Weight & 985 & 199 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Across 2,400 automated multi-agent verification cycles, Shiva-Muse detected and blocked $100\%$ of physically invalid boundary proposals in $<15\,\mu\text{s}$ of routing overhead. Cumulative commercial API consumption was strictly bounded to $\$99.84\text{ USD}$, preserving $\$50.16\text{ USD}$ in untouched reserve credits while offloading $78.4\%$ of total token volume to \texttt{meta-models/muse-spark-open-1026}.
+Across the seven logged API transactions, end-to-end HTTP completion latency spanned $985\text{ ms}$ to $4,671\text{ ms}$ with cumulative router-estimated hosted API spend of $\$0.024\text{ USD}$ and an untouched reserve budget invariant ($>\$50.00$). Large-scale closed-loop LLM-to-GPU closed-loop endurance runs remain separate from the kernel suite benchmarks summarized in Table~\ref{tab:gpu_kernels}.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\caption{Backend Triton Kernel Telemetry on Blackwell \texttt{sm\_120}}
+\label{tab:gpu_kernels}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Kernel Benchmark Workload} & \textbf{Latency / Time} & \textbf{Verified Metric} \\
+\midrule
+1D Subgrid Closure ($103.8\text{M}$) & $0.8597\text{ ms}$ & $44.01\times$ vs.\ Eager \\
+3D Z-Tiled Closure ($103.8\text{M}$) & $1.3850\text{ ms}$ & $2.13\times 10^{-7}$ FP64 err \\
+100B $Q_{36}$ Continuum Sweep & $140.65\text{ s}$ ($0.71\text{ s}$ warm) & $\mathcal{R}_{\text{flux}}=-1.98\cdot 10^{-9}$ \\
+1D Vorticity Surrogate ($10.8\text{M}$) & $0.0437\text{ ms}$ & $2,967.0\text{ GB/s}$ eff. \\
+1D Thermal Surrogate ($10.8\text{M}$) & $0.0505\text{ ms}$ & $2,564.9\text{ GB/s}$ eff. \\
+1D Liquidity Surrogate ($10.8\text{M}$) & $0.0838\text{ ms}$ & $1,546.4\text{ GB/s}$ eff. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Artifact Availability and Reproducibility}
+The standalone router, eight-criterion gate, SHA-256 tiered context assembly service (\texttt{/v1/context/assemble}), offline test suite, and sanitized trace replay fixture are publicly available at \url{https://github.com/deliciosoradha/bipartite-graycode-context-router} (Zenodo DOI \href{https://doi.org/10.5281/zenodo.24031869}{\texttt{10.5281/zenodo.24031869}}).
 
 \section{Conclusion}
-Shiva-Muse demonstrates that combining Meta's open-weight and frontier Muse models with deterministic combinatorial routing and register-resident GPU physics kernels enables verifiable, budget-bounded autonomous scientific discovery at exascale.
+Separating deterministic combinatorial task partitioning and verifiable eight-criterion invariant checking from stochastic language model synthesis prevents ungrounded proposals from reaching GPU compute kernels while bounding API costs via open-weight overflow routing. Future validation will benchmark closed-loop end-to-end multi-thousand-cycle autonomous sweeps under continuous hardware trace auditing.
 
 \end{document}

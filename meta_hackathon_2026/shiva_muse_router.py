@@ -11,10 +11,17 @@ import os
 import json
 import time
 import hashlib
+import pathlib
+import sys
 import urllib.request
 import urllib.error
 from dataclasses import dataclass
 from typing import Dict, Any, List, Optional
+
+_REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from glimmer_lora.lora_registry import select_lora_adapter
 
 
 @dataclass
@@ -102,6 +109,8 @@ class ShivaMuseRouter:
         prompt: str,
         modality: str = "reasoning",
         estimated_tokens: int = 1200,
+        domain: str = "general",
+        lora_role: Optional[str] = None,
     ) -> Dict[str, Any]:
         cohort = self.meru_cohort_stratum(task_id)
         rate = self.COST_PER_1K.get(modality, self.COST_PER_1K["reasoning"])
@@ -124,9 +133,14 @@ class ShivaMuseRouter:
             actual_meta_cost = est_cost
 
         budget_status = self.ledger.record_spend(selected_model, actual_meta_cost, estimated_tokens)
+        lora_adapter = select_lora_adapter(
+            modality=modality,
+            domain=domain,
+            role_override=lora_role,
+        )
 
         cert_hash = hashlib.sha256(
-            f"{selected_model}|{cohort['gray_code']}|{prompt}".encode("utf-8")
+            f"{selected_model}|{cohort['gray_code']}|{lora_adapter['adapter_id']}|{prompt}".encode("utf-8")
         ).hexdigest()
 
         return {
@@ -134,20 +148,34 @@ class ShivaMuseRouter:
             "provider": provider,
             "model": selected_model,
             "meru_topology": cohort,
+            "lora_adapter": lora_adapter,
             "verification_certificate": cert_hash,
             "budget_guardrail": budget_status,
         }
 
     def gated_dispatch(self, task_id: int, trace: Dict[str, Any],
-                       modality: str = "reasoning") -> Dict[str, Any]:
+                       modality: str = "reasoning",
+                       domain: str = "general",
+                       lora_role: Optional[str] = None) -> Dict[str, Any]:
         """Shiva enruta (esencia); Ashta decide si vive. Sin gate no hay manifiesto."""
         try:
             from ashta_gate import evaluate as _ashta
         except ImportError:
             from meta_hackathon_2026.ashta_gate import evaluate as _ashta  # type: ignore
         gate = _ashta(trace)
-        base = self.dispatch_agent_task(task_id, str(trace.get("question", "")),
-                                        modality=modality)
+        base = self.dispatch_agent_task(
+            task_id,
+            str(trace.get("question", "")),
+            modality=modality,
+            domain=domain,
+            lora_role=lora_role,
+        )
+        base["lora_adapter"] = select_lora_adapter(
+            modality=modality,
+            domain=domain,
+            role_override=lora_role,
+            ashta_verdict=gate["verdict"],
+        )
         return {**base, "ashta_gate": gate,
                 "status": "MANIFESTED" if gate["verdict"] == "pass" else "VETOED_BY_ASHTA"}
 

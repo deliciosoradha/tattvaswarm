@@ -27,12 +27,11 @@ New Work Only frente a la infraestructura base preexistente
 (kernels Triton SM120, 6 DOIs Zenodo previos).
 
 ## Links
-- Repo: (pegar URL tras META-02 push)
-- Video demo ≤3:00: (pegar tras META-05)
+- Repo: `https://github.com/deliciosoradha/tattvaswarm` (branch `hackathon-submit` — ejecutar `./push_to_github.sh` tras cambios locales de `glimmer_lora`)
+- Video demo ≤3:00: `[USER_INPUT_NEEDED: grabar según DEMO_SCRIPT.md y pegar URL tras META-05]`
 - Paper: `meta_hackathon_2026/paper_shiva_muse_verification.pdf`
 
 ## Estado de verificación (honesto, para notas internas — no enviar)
-- Tests: pytest 5 passed (verificado en sesión).
-- Inferencia en vivo contra Baseten/Meta: PENDIENTE de claves (META-01).
-  Sin `request_id` reales no reclamar el premio Open Weights.
-- Ledger: hard cap $100/$50 implementado y probado por test.
+- Tests Python (`pytest -v tests/` en venv `r3-tools`): suite extendida con `test_lora_integration.py` (incluye `gate_fast`, `physics_check`, `router_child`, `deli333777/shiva-lora-v0`, `radhikatmosphere-oracle-lora-unsloth`, `axiom-qwen-lora-nasta`, `psique_tattva` estrictamente fail-closed).
+- Inferencia en vivo contra Baseten/Meta: `[USER_INPUT_NEEDED: añadir META_API_KEY / BASETEN_API_KEY por env para obtener request_id real; sin request_id reales NO reclamar premio Open Weights]`.
+- Ledger: hard cap `$100.00` activos / `$50.00` reserva implementado y probado por test en Python y Rust (`jayah-core`).

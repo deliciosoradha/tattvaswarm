@@ -1,0 +1,187 @@
+{
+  "manifest_version": "1.0.0",
+  "honesty_policy": "Strict fail-closed status tags only; no fabricated weights, synthetic GPU logs, or local safetensors claims.",
+  "guardrail": {
+    "total_granted_usd": 150.0,
+    "meta_spend_cap_usd": 100.0,
+    "reserve_usd": 50.0
+  },
+  "adapters": [
+    {
+      "id": "gate_fast",
+      "role": "gate_fast",
+      "source": "glimmer_lora/lora_roles.yaml",
+      "hf_repo": null,
+      "base_model": "meta-models/muse-spark-open-1026",
+      "method": "peft-lora",
+      "rank": 8,
+      "alpha": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "task": "veto/pass Ashta rápido",
+      "modality_affinity": [
+        "reasoning",
+        "security",
+        "gate"
+      ],
+      "availability": "REMOTE_DRIVE_VERIFIED",
+      "local_weights_present": true,
+      "drive_path": "destino5tb:Tattvaswarm-ShivaWonder-Lab/adapters2/gate_fast/adapter_model.safetensors",
+      "drive_md5": "b663c5118bc94957cdbfba439bc9341d",
+      "adapter_bytes": 39282440,
+      "drive_adapter_base_model": "meta-models/Muse-Glimmer-30B",
+      "use_as_reasoning_backbone": true,
+      "training_tier": "trained_drive_verified",
+      "next_action": "VERIFY_SHA256_AND_RUN_T4_INFERENCE_WITH_BASE_ACCESS",
+      "local_path": "tattvaswarm/glimmer_lora/adapters/gate_fast/adapter_model.safetensors"
+    },
+    {
+      "id": "physics_check",
+      "role": "physics_check",
+      "source": "glimmer_lora/lora_roles.yaml",
+      "hf_repo": null,
+      "base_model": "meta-models/muse-spark-open-1026",
+      "method": "peft-lora",
+      "rank": 16,
+      "alpha": 32,
+      "target_modules": [
+        "q_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "task": "CFL/div en PDE",
+      "modality_affinity": [
+        "vision",
+        "creative",
+        "physics",
+        "cfd"
+      ],
+      "availability": "REMOTE_DRIVE_VERIFIED",
+      "local_weights_present": true,
+      "drive_path": "destino5tb:Tattvaswarm-ShivaWonder-Lab/adapters2/physics_check/adapter_model.safetensors",
+      "drive_md5": "0992419449b16b10b59c9b398657fde9",
+      "adapter_bytes": 114304752,
+      "drive_adapter_base_model": "meta-models/Muse-Glimmer-30B",
+      "use_as_reasoning_backbone": true,
+      "training_tier": "trained_drive_verified",
+      "next_action": "VERIFY_SHA256_AND_RUN_T4_INFERENCE_WITH_BASE_ACCESS",
+      "local_path": "tattvaswarm/glimmer_lora/adapters/physics_check/adapter_model.safetensors"
+    },
+    {
+      "id": "router_child",
+      "role": "router_child",
+      "source": "glimmer_lora/lora_roles.yaml",
+      "hf_repo": null,
+      "base_model": "meta-models/muse-spark-open-1026",
+      "method": "peft-lora",
+      "rank": 8,
+      "alpha": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "task": "paridad Meru Q_n",
+      "modality_affinity": [
+        "swarm",
+        "router",
+        "meru"
+      ],
+      "availability": "REMOTE_DRIVE_VERIFIED",
+      "local_weights_present": true,
+      "drive_path": "destino5tb:Tattvaswarm-ShivaWonder-Lab/adapters2/router_child/adapter_model.safetensors",
+      "drive_md5": "c1942f0a42933604428a32b7584e5322",
+      "adapter_bytes": 39282440,
+      "drive_adapter_base_model": "meta-models/Muse-Glimmer-30B",
+      "use_as_reasoning_backbone": true,
+      "training_tier": "trained_drive_verified",
+      "next_action": "VERIFY_SHA256_AND_RUN_T4_INFERENCE_WITH_BASE_ACCESS",
+      "local_path": "tattvaswarm/glimmer_lora/adapters/router_child/adapter_model.safetensors"
+    },
+    {
+      "id": "shiva_lora_v0",
+      "role": "moa_security",
+      "source": "bounty_shield/HF_ASSETS_RELEVANCE.md",
+      "hf_repo": "deli333777/shiva-lora-v0",
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "method": "peft-lora",
+      "rank": 32,
+      "alpha": 32,
+      "target_modules": [],
+      "adapter_bytes": 39562464,
+      "task": "MoA security triage & SFT benchmark adapter (Argon / Meta Spark staged)",
+      "modality_affinity": [
+        "moa",
+        "bounty",
+        "cybersec"
+      ],
+      "availability": "REMOTE_HF_PRIVATE",
+      "local_weights_present": false,
+      "use_as_reasoning_backbone": true,
+      "training_tier": "trained_remote_private_hf",
+      "next_action": "PULL_PRIVATE_HF_WITH_HF_TOKEN_AND_VERIFY_SHA256"
+    },
+    {
+      "id": "radhikatmosphere_oracle_lora_unsloth",
+      "role": "template_persona",
+      "source": "bounty_shield/HF_ASSETS_RELEVANCE.md",
+      "hf_repo": "deli333777/radhikatmosphere-oracle-lora-unsloth",
+      "base_model": "unsloth/qwen2.5-0.5b-instruct-unsloth-bnb-4bit",
+      "method": "peft-lora",
+      "rank": 16,
+      "alpha": null,
+      "target_modules": [],
+      "task": "Unsloth 4-bit packaging/publishing template reference (persona, not reasoning backbone)",
+      "modality_affinity": [
+        "template"
+      ],
+      "availability": "TEMPLATE_REFERENCE_ONLY",
+      "local_weights_present": false,
+      "use_as_reasoning_backbone": false,
+      "training_tier": "public_hf_reference",
+      "next_action": "REFERENCE_PACKAGING_ONLY"
+    },
+    {
+      "id": "axiom_qwen_lora_nasta",
+      "role": "axiom_nasta",
+      "source": "bounty_shield/HF_ASSETS_RELEVANCE.md",
+      "hf_repo": "deli333777/axiom-qwen-lora-nasta",
+      "base_model": "Qwen/Qwen2.5",
+      "method": "peft-lora",
+      "rank": null,
+      "alpha": null,
+      "target_modules": [],
+      "task": "Axiom Nasta formal candidate (uninspected private HF repo)",
+      "modality_affinity": [
+        "axiom",
+        "formal"
+      ],
+      "availability": "REMOTE_HF_PRIVATE_UNINSPECTED",
+      "local_weights_present": false,
+      "use_as_reasoning_backbone": false,
+      "training_tier": "remote_private_hf",
+      "next_action": "INSPECT_HF_CONFIG_BEFORE_LOADING"
+    },
+    {
+      "id": "psique_tattva",
+      "role": "lora_serve_worker",
+      "source": "work/lora-serve (missing lab-master blob)",
+      "hf_repo": null,
+      "base_model": "UNKNOWN_NEEDS_LAB_MASTER_PULL",
+      "method": "peft-lora",
+      "rank": null,
+      "alpha": null,
+      "target_modules": [],
+      "task": "Local lora-serve adapter/worker (missing local blob on recovery disk)",
+      "modality_affinity": [
+        "lora_serve"
+      ],
+      "availability": "MISSING_GITHUB_BLOB",
+      "local_weights_present": false,
+      "use_as_reasoning_backbone": false,
+      "training_tier": "unknown",
+      "next_action": "PULL_DELICIOSORADHA_LAB_MASTER_VIA_AUTH"
+    }
+  ]
+}

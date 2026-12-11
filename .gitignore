@@ -6,3 +6,6 @@ logs/*.npz
 logs/**/*.npz
 *.aux
 *.log
+
+# LoRA weights are drive artifacts (see lora_manifest.json drive_path/drive_md5), not git blobs.
+*.safetensors
