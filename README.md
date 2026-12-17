@@ -1,10 +1,8 @@
 # TattvaSwarm — a sovereign personal AI swarm
 
-> **Status (Oct 2026):** built for the [Nebius × NVIDIA Global AI Hackathon](https://nebiusglobalaihackathon.devpost.com/rules).
-> The CLI runs against any OpenAI-compatible Nemotron backend. The included demo video was
-> recorded on **NVIDIA NIM** (`https://integrate.api.nvidia.com/v1`) because the Nebius Token
-> Factory project credit returned **HTTP 402** at recording time; the same CLI runs on Token
-> Factory with `NEBIUS_BASE_URL=https://api.tokenfactory.nebius.com/v1/`. Token Factory runs,
+> **Status:** local-first reference implementation of a deterministic personal AI swarm.
+> The CLI runs against any OpenAI-compatible Nemotron backend (Nebius Token Factory by default;
+> NVIDIA NIM via `NEBIUS_BASE_URL=https://integrate.api.nvidia.com/v1`). Token Factory runs,
 > model IDs and measured numbers live in [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
 > Honest states only — nothing here is aspirational fiction.
 
